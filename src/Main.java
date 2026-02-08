@@ -1,7 +1,5 @@
 import java.time.LocalDate;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
         System.out.println("Задание 1");
@@ -36,7 +34,6 @@ public class Main {
         String mobileOsName = switch (mobileOs) {
             case 0 -> "IOS";
             case 1 -> "Android";
-            case 2 -> "Неизвестная OS";
             default -> "Неподдерживаемая операционная система";
         };
         if (mobileYear != currentYear) {
