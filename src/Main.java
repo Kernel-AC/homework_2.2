@@ -8,10 +8,10 @@ public class Main {
         checkTheLeapYear(2001);
         System.out.println();
         System.out.println("Задание 2");
-        defineAppVersion(0, 2026);
-        defineAppVersion(1, 1999);
-        defineAppVersion(2, 2026);
-        defineAppVersion(2, 1600);
+        defineAppVersion(0, 2014);
+        defineAppVersion(1, 2025);
+        defineAppVersion(2, 2014);
+        defineAppVersion(3, 2025);
         System.out.println();
         System.out.println("задание 3");
         printCardDeliveryDays(0);
@@ -36,7 +36,7 @@ public class Main {
             case 1 -> "Android";
             default -> "Неподдерживаемая операционная система";
         };
-        if (mobileYear != currentYear) {
+        if (mobileYear <= 2015) {
             System.out.println("Установите облегченную версию приложения для " + mobileOsName + " по ссылке.");
         } else {
             System.out.println("Установите обычную версию приложения для " + mobileOsName + " по ссылке.");
