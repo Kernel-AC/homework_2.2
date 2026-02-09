@@ -9,9 +9,11 @@ public class Main {
         System.out.println();
         System.out.println("Задание 2");
         defineAppVersion(0, 2014);
+        defineAppVersion(0, 2026);
+        defineAppVersion(3, 2014);
         defineAppVersion(1, 2025);
-        defineAppVersion(2, 2014);
-        defineAppVersion(3, 2025);
+        defineAppVersion(1, 2026);
+        defineAppVersion(3, 2026);
         System.out.println();
         System.out.println("задание 3");
         printCardDeliveryDays(0);
@@ -31,17 +33,21 @@ public class Main {
 
     public static void defineAppVersion(int mobileOs, int mobileYear) {
         int currentYear = LocalDate.now().getYear();
-        String mobileOsName = switch (mobileOs) {
-            case 0 -> "IOS";
-            case 1 -> "Android";
-            default -> "Неподдерживаемая операционная система";
-        };
-        if (mobileYear <= currentYear) {
-            System.out.println("Установите облегченную версию приложения для " + mobileOsName + " по ссылке.");
-        } else {
-            System.out.println("Установите обычную версию приложения для " + mobileOsName + " по ссылке.");
+
+        if (mobileOs == 0 && mobileYear >= currentYear) {
+            System.out.println("Установите обычную версию приложения для IOS по ссылке");
+        } else if (mobileOs == 0 && mobileYear <= currentYear) {
+            System.out.println("Установите облегченную версию приложения для IOS по ссылке");
+        } else if (mobileOs == 1 && mobileYear >= currentYear) {
+            System.out.println("Установите обычную версию приложения для Android по ссылке");
+        } else if (mobileOs == 1 && mobileYear <= currentYear) {
+            System.out.println("Установите облегченную версию приложения для Android по ссылке");
+        }else {
+            System.out.println("Не верная операционная система, укажите требуемую.");
         }
+
     }
+
 
     public static int calculateDeliveryDays(int distance) {
         if (distance <= 0) {
