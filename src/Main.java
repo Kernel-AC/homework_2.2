@@ -36,7 +36,7 @@ public class Main {
             case 1 -> "Android";
             default -> "Неподдерживаемая операционная система";
         };
-        if (mobileYear <= 2015) {
+        if (mobileYear <= currentYear) {
             System.out.println("Установите облегченную версию приложения для " + mobileOsName + " по ссылке.");
         } else {
             System.out.println("Установите обычную версию приложения для " + mobileOsName + " по ссылке.");
